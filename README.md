@@ -1,3 +1,41 @@
+# Money transfer app — React Native technical test
+
+My solution to Skaleet's front-end technical test (Oct 2026): a small banking app where you send money to saved beneficiaries.
+The original brief is kept unchanged [below](#introduction).
+
+## What I built
+
+- **Beneficiaries**: create, edit and delete them (first name, last name, IBAN), with **ISO 13616 mod-97 IBAN validation** and IBANs shown in groups of four.
+- **Transfers**: pick a beneficiary from the list (or type a recipient by hand) when making a transaction; balance and history update at once.
+- **Persistence**: beneficiaries, history and balance survive an app restart (AsyncStorage). The stored state is versioned (v4) and older versions are migrated on load, so an update never wipes a user's data.
+- Amounts kept in **integer cents** (no floating-point rounding), English / French UI, error boundary, bottom tabs with swipe.
+
+## Stack
+
+React Native 0.86 · TypeScript · React Navigation (native stack + bottom tabs) · AsyncStorage · Jest + React Native Testing Library · Maestro · ESLint · Prettier · Husky + lint-staged · GitHub Actions
+
+## Quality
+
+- **18 Jest test files**: screens, hooks, IBAN, amounts, dates, storage migrations, i18n.
+- **4 Maestro end-to-end flows** in `maestro/`: transaction, save recipient, edit and delete beneficiary.
+- **CI** on every push: Prettier, ESLint, type check, Jest with coverage, `npm audit`; a second workflow builds the Android debug APK.
+- Pre-commit / pre-push hooks run the same checks locally.
+
+## Project layout
+
+```
+src/
+  *Screen.tsx      Home, Transaction, Beneficiaries, Beneficiary form / detail, Cards
+  hooks/           one hook per screen: state and logic out of the views
+  components/      UI kit (buttons, fields, amount input, recipient picker…)
+  utils/           iban, amount, date, storage (versioned persistence)
+  i18n/            en, fr
+__tests__/         Jest
+maestro/           E2E flows
+```
+
+---
+
 # Introduction
 
 We're thrilled to have you at this stage of our selection process! This test is designed to assess your skills and approach to problem-solving in a practical scenario. Please carefully follow the instructions below and ensure you read through the entire document. Good luck!
